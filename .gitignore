@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw/original media dropped by the user for processing (not the
+# optimized, web-ready copies which live in public/media/).
+/Media/

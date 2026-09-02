@@ -1,5 +1,6 @@
-// Stylized nightingale (ruiseñor) icon + wordmark, redesigned with a
-// futuristic emerald/gold gradient and geometric, low-poly silhouette.
+// Clean, geometric songbird icon + wordmark. Built from simple shapes
+// (body, head, beak, wing, tail) so the silhouette reads clearly as a
+// bird at small sizes, with an emerald-to-gold gradient fill.
 export default function Logo({ className = '', iconOnly = false }) {
   return (
     <div className={`flex items-center gap-2.5 ${className}`}>
@@ -18,14 +19,31 @@ export default function Logo({ className = '', iconOnly = false }) {
           </linearGradient>
         </defs>
         <rect x="1" y="1" width="62" height="62" rx="18" fill="url(#ruisenol-grad)" />
+
+        {/* Tail feathers */}
+        <path d="M15 40 L24 34 L24 40 L16 45Z" fill="#05070a" fillOpacity="0.9" />
+        {/* Body */}
+        <ellipse cx="33" cy="36" rx="14" ry="10" fill="#05070a" fillOpacity="0.9" />
+        {/* Wing */}
         <path
-          d="M18 42c2-11 11-19 21-19 3 0 5 1 5 3s-2 3-4 3c-7 0-12 5-13 13-.3 2.2-1 3.4-2.7 3.4S17.6 44.2 18 42z"
-          fill="#05070a"
-          fillOpacity="0.88"
+          d="M26 32c4-4 11-4 14 1-4 1-9 1-14 3z"
+          fill="#0a0e14"
+          fillOpacity="0.5"
         />
-        <path d="M39 23c2-3 6-4 8-3-.5 2.5-3 5-6 5.5" fill="#05070a" fillOpacity="0.88" />
-        <circle cx="42" cy="22" r="1.6" fill="#f7c968" />
-        <path d="M20 43c-2 2-5 3-7 2 1-3 4-5 7-5" fill="#05070a" fillOpacity="0.88" />
+        {/* Head */}
+        <circle cx="45" cy="28" r="7.5" fill="#05070a" fillOpacity="0.9" />
+        {/* Beak */}
+        <path d="M52 27 L58 29 L52 31Z" fill="#f7c968" />
+        {/* Eye */}
+        <circle cx="47" cy="26" r="1.4" fill="#34d399" />
+        {/* Feet */}
+        <path
+          d="M30 45 L28 49 M35 45 L34 49"
+          stroke="#05070a"
+          strokeOpacity="0.9"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
       </svg>
       {!iconOnly && (
         <span className="font-serif text-2xl font-bold tracking-tight text-slate-900 dark:text-white">

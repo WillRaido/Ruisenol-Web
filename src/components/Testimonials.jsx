@@ -1,4 +1,52 @@
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
+function VideoTestimonial({ src }) {
+  const videoRef = useRef(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+
+  const togglePlay = () => {
+    const video = videoRef.current
+    if (!video) return
+    if (video.paused) {
+      video.play()
+      setIsPlaying(true)
+    } else {
+      video.pause()
+      setIsPlaying(false)
+    }
+  }
+
+  return (
+    <div className="group relative aspect-video overflow-hidden rounded-xl border border-emerald-glow-400/20 bg-slate-950">
+      <video
+        ref={videoRef}
+        src={src}
+        className="h-full w-full object-cover"
+        playsInline
+        preload="metadata"
+        onPause={() => setIsPlaying(false)}
+        onPlay={() => setIsPlaying(true)}
+        onEnded={() => setIsPlaying(false)}
+        onClick={togglePlay}
+      />
+      {!isPlaying && (
+        <button
+          type="button"
+          onClick={togglePlay}
+          aria-label="Play testimonial video"
+          className="absolute inset-0 flex items-center justify-center bg-space-950/30 transition-colors group-hover:bg-space-950/40"
+        >
+          <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-emerald-glow-400 to-gold-400 text-space-950 shadow-[0_0_25px_rgba(16,185,129,0.5)] transition-transform group-hover:scale-110">
+            <svg viewBox="0 0 24 24" fill="currentColor" className="ml-1 h-6 w-6">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
+  )
+}
 
 export default function Testimonials() {
   const { t } = useTranslation()
@@ -22,23 +70,7 @@ export default function Testimonials() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8 dark:border-white/10 dark:bg-space-800">
-          {/* Video/photo placeholder — swap for real reel/photo later */}
-          <div className="flex aspect-video items-center justify-center rounded-xl border-2 border-dashed border-emerald-glow-400/30 bg-slate-50 text-center dark:bg-white/[0.02]">
-            <div className="px-4">
-              <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-emerald-glow-400 to-gold-400 text-space-950 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="ml-0.5 h-5 w-5"
-                >
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </div>
-              <p className="text-sm font-medium text-slate-600 dark:text-slate-300">
-                {t('testimonials.william.videoPlaceholder')}
-              </p>
-            </div>
-          </div>
+          <VideoTestimonial src="/media/testimonials/william-experience.mp4" />
 
           <div className="text-left">
             <p className="font-serif text-lg italic leading-relaxed text-slate-900 dark:text-white">

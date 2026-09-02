@@ -14,6 +14,34 @@ function Avatar({ initials, dashed = false }) {
   )
 }
 
+function PhotoAvatar({ src, alt }) {
+  return (
+    <div className="mx-auto h-24 w-24 overflow-hidden rounded-full ring-2 ring-emerald-glow-400/50 shadow-[0_0_30px_rgba(16,185,129,0.35)]">
+      <img
+        src={src}
+        alt={alt}
+        className="h-full w-full object-cover"
+        loading="lazy"
+      />
+    </div>
+  )
+}
+
+function TeacherCard({ photo, name, role, bio }) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm transition-transform duration-300 hover:-translate-y-1 dark:border-white/10 dark:bg-space-800">
+      <PhotoAvatar src={photo} alt={name} />
+      <h3 className="mt-4 font-serif text-xl font-semibold text-slate-900 dark:text-white">
+        {name}
+      </h3>
+      <p className="text-sm font-medium text-emerald-glow-600 dark:text-emerald-glow-400">
+        {role}
+      </p>
+      <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{bio}</p>
+    </div>
+  )
+}
+
 export default function Team() {
   const { t } = useTranslation()
 
@@ -35,19 +63,19 @@ export default function Team() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm dark:border-white/10 dark:bg-space-800">
-            <Avatar initials="M" />
-            <h3 className="mt-4 font-serif text-xl font-semibold text-slate-900 dark:text-white">
-              {t('team.miguel.name')}
-            </h3>
-            <p className="text-sm font-medium text-emerald-glow-600 dark:text-emerald-glow-400">
-              {t('team.miguel.role')}
-            </p>
-            <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">
-              {t('team.miguel.bio')}
-            </p>
-          </div>
+        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <TeacherCard
+            photo="/media/team/miguel.jpg"
+            name={t('team.miguel.name')}
+            role={t('team.miguel.role')}
+            bio={t('team.miguel.bio')}
+          />
+          <TeacherCard
+            photo="/media/team/yulia.jpg"
+            name={t('team.yulia.name')}
+            role={t('team.yulia.role')}
+            bio={t('team.yulia.bio')}
+          />
 
           <div className="rounded-2xl border border-dashed border-emerald-glow-400/30 bg-white/50 p-8 text-center dark:bg-white/[0.02]">
             <Avatar initials="+" dashed />
