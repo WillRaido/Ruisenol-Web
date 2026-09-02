@@ -8,7 +8,7 @@ import Footer from './components/Footer'
 
 function App() {
   return (
-    <div className="min-h-screen bg-sand-50">
+    <div className="min-h-screen bg-white dark:bg-space-950">
       <Header />
       <main>
         <Hero />
