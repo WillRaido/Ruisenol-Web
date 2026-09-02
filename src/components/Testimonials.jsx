@@ -120,7 +120,17 @@ export default function Testimonials() {
             />
           </div>
 
-          {[1, 2, 3].map((i) => (
+          <div className={`reveal reveal-1 ${visible ? 'is-visible' : ''}`}>
+            <ReelCard
+              src="/media/testimonials/family-experience.mp4"
+              poster="/media/testimonials/family-poster.jpg"
+              name={t('testimonials.family.name')}
+              role={t('testimonials.family.role')}
+              quote={t('testimonials.family.quote')}
+            />
+          </div>
+
+          {[2, 3].map((i) => (
             <div
               key={i}
               className={`reveal reveal-${i} ${visible ? 'is-visible' : ''}`}

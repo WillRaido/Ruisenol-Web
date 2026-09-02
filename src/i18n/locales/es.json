@@ -71,7 +71,12 @@
       "quote": "Estudiar con Miguel ha sido la mejor decisión para aprender español. ¡La metodología de Ruiseñol realmente funciona!",
       "videoPlaceholder": "Video testimonio próximamente"
     },
-    "comingSoon": "Próximamente"
+    "comingSoon": "Próximamente",
+    "family": {
+      "name": "Familia Ivánov",
+      "role": "Estudiantes de Ruiseñol",
+      "quote": "Aprendemos en familia, y tanto los niños como los adultos disfrutan las clases. El español ya no da miedo."
+    }
   },
   "contact": {
     "eyebrow": "Contacto",
