@@ -1,0 +1,82 @@
+{
+  "nav": {
+    "courses": "Courses",
+    "team": "Teachers",
+    "testimonials": "Testimonials",
+    "contact": "Contact",
+    "cta": "Start learning"
+  },
+  "hero": {
+    "eyebrow": "Spanish for Russian speakers",
+    "title": "Speak Spanish with confidence",
+    "subtitle": "Ruiseñol offers personalized Spanish classes with native teachers and a method designed specifically for Russian-speaking students.",
+    "ctaPrimary": "Book a trial class",
+    "ctaSecondary": "See courses",
+    "badge": "Our first students already speak Spanish 🎉"
+  },
+  "courses": {
+    "eyebrow": "Courses & services",
+    "title": "Find your path to Spanish",
+    "subtitle": "Flexible learning formats, from one-on-one classes to level-based group courses.",
+    "items": [
+      {
+        "title": "One-on-one classes",
+        "description": "A personalized program adapted to your pace, goals, and level, from A1 to C1.",
+        "tag": "Most popular"
+      },
+      {
+        "title": "Group courses",
+        "description": "Small-group classes with Russian-speaking students at a similar level. Practice and stay motivated together.",
+        "tag": "Coming soon"
+      },
+      {
+        "title": "Conversation club",
+        "description": "Weekly meetups to practice speaking in a relaxed setting with native speakers.",
+        "tag": "Coming soon"
+      },
+      {
+        "title": "DELE prep",
+        "description": "Intensive preparation for the official Spanish as a Foreign Language exam.",
+        "tag": "Coming soon"
+      }
+    ]
+  },
+  "team": {
+    "eyebrow": "Our team",
+    "title": "Teachers who understand you",
+    "subtitle": "Ruiseñol is growing together with a team of experienced, passionate teachers.",
+    "miguel": {
+      "name": "Miguel",
+      "role": "Founder & lead teacher",
+      "bio": "A native Spanish speaker with years of experience teaching Russian-speaking students. Miguel created Ruiseñol to make learning Spanish lively, clear, and inspiring."
+    },
+    "comingSoon": {
+      "name": "New teachers",
+      "role": "Joining the team soon",
+      "bio": "Ruiseñol is actively growing — more native-speaking teachers will soon join Miguel."
+    }
+  },
+  "testimonials": {
+    "eyebrow": "Testimonials",
+    "title": "What our students say",
+    "subtitle": "Real stories from Ruiseñol students.",
+    "william": {
+      "name": "William Quintero",
+      "role": "Ruiseñol student",
+      "quote": "Studying with Miguel has been the best decision for learning Spanish. Ruiseñol's method truly works!",
+      "videoPlaceholder": "Video testimonial coming soon"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Ready to get started?",
+    "subtitle": "Message us on WhatsApp or Telegram and we'll help you choose the right course.",
+    "whatsapp": "Message on WhatsApp",
+    "telegram": "Message on Telegram",
+    "follow": "Follow us"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "tagline": "The Spanish that sings."
+  }
+}

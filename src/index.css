@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  /* Warm, earthy palette: terracotta + sand + ink */
+  --color-terracotta-50: #fdf4f1;
+  --color-terracotta-100: #fbe6df;
+  --color-terracotta-200: #f6cabb;
+  --color-terracotta-300: #eda488;
+  --color-terracotta-400: #e17c5c;
+  --color-terracotta-500: #cf5c3b;
+  --color-terracotta-600: #b1452a;
+  --color-terracotta-700: #8b4a3b;
+  --color-terracotta-800: #6f3427;
+  --color-terracotta-900: #4a2119;
+
+  --color-sand-50: #fdfaf4;
+  --color-sand-100: #f9f1e2;
+  --color-sand-200: #f4e2c2;
+  --color-sand-300: #f4c77b;
+  --color-sand-400: #ecb15a;
+
+  --color-ink-900: #3e2723;
+  --color-ink-700: #5d453f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-sand-50);
+  color: var(--color-ink-700);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--color-terracotta-300);
+  color: var(--color-ink-900);
+}
