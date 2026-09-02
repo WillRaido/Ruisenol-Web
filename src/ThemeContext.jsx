@@ -17,6 +17,13 @@ export function ThemeProvider({ children }) {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark')
     localStorage.setItem('ruisenol-theme', theme)
+
+    // Keep the mobile browser chrome (Safari/Chrome tab bar, iOS status bar)
+    // in sync with the active theme, matching the page background.
+    const color = theme === 'dark' ? '#05070a' : '#f7f8fa'
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute('content', color))
   }, [theme])
 
   const toggleTheme = () =>

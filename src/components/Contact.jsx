@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useReveal } from '../hooks/useReveal'
 
 // TODO: replace placeholder numbers/handles with real ones.
 const WHATSAPP_URL = 'https://wa.me/000000000000'
@@ -11,6 +12,7 @@ const SOCIALS = [
 
 export default function Contact() {
   const { t } = useTranslation()
+  const [ref, visible] = useReveal()
 
   return (
     <section
@@ -22,7 +24,10 @@ export default function Contact() {
         className="animate-glow pointer-events-none absolute top-0 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-emerald-glow-500/20 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-2xl">
+      <div
+        ref={ref}
+        className={`reveal relative mx-auto max-w-2xl ${visible ? 'is-visible' : ''}`}
+      >
         <span className="text-sm font-semibold uppercase tracking-widest text-gold-300">
           {t('contact.eyebrow')}
         </span>

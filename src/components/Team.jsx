@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { useReveal } from '../hooks/useReveal'
 
 function Avatar({ initials, dashed = false }) {
   return (
@@ -44,6 +45,8 @@ function TeacherCard({ photo, name, role, bio }) {
 
 export default function Team() {
   const { t } = useTranslation()
+  const [headerRef, headerVisible] = useReveal()
+  const [gridRef, gridVisible] = useReveal()
 
   return (
     <section
@@ -51,7 +54,10 @@ export default function Team() {
       className="relative bg-slate-50 px-4 py-20 sm:px-6 dark:bg-space-900"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+        <div
+          ref={headerRef}
+          className={`reveal mx-auto max-w-2xl text-center ${headerVisible ? 'is-visible' : ''}`}
+        >
           <span className="text-sm font-semibold uppercase tracking-widest text-emerald-glow-600 dark:text-emerald-glow-400">
             {t('team.eyebrow')}
           </span>
@@ -63,21 +69,30 @@ export default function Team() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <TeacherCard
-            photo="/media/team/miguel.jpg"
-            name={t('team.miguel.name')}
-            role={t('team.miguel.role')}
-            bio={t('team.miguel.bio')}
-          />
-          <TeacherCard
-            photo="/media/team/yulia.jpg"
-            name={t('team.yulia.name')}
-            role={t('team.yulia.role')}
-            bio={t('team.yulia.bio')}
-          />
+        <div
+          ref={gridRef}
+          className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <div className={`reveal reveal-0 ${gridVisible ? 'is-visible' : ''}`}>
+            <TeacherCard
+              photo="/media/team/miguel.jpg"
+              name={t('team.miguel.name')}
+              role={t('team.miguel.role')}
+              bio={t('team.miguel.bio')}
+            />
+          </div>
+          <div className={`reveal reveal-1 ${gridVisible ? 'is-visible' : ''}`}>
+            <TeacherCard
+              photo="/media/team/yulia.jpg"
+              name={t('team.yulia.name')}
+              role={t('team.yulia.role')}
+              bio={t('team.yulia.bio')}
+            />
+          </div>
 
-          <div className="rounded-2xl border border-dashed border-emerald-glow-400/30 bg-white/50 p-8 text-center dark:bg-white/[0.02]">
+          <div
+            className={`reveal reveal-2 rounded-2xl border border-dashed border-emerald-glow-400/30 bg-white/50 p-8 text-center transition-transform duration-300 hover:-translate-y-1 dark:bg-white/[0.02] ${gridVisible ? 'is-visible' : ''}`}
+          >
             <Avatar initials="+" dashed />
             <h3 className="mt-4 font-serif text-xl font-semibold text-slate-900 dark:text-white">
               {t('team.comingSoon.name')}

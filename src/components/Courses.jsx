@@ -1,8 +1,11 @@
 import { useTranslation } from 'react-i18next'
+import { useReveal } from '../hooks/useReveal'
 
 export default function Courses() {
   const { t } = useTranslation()
   const items = t('courses.items', { returnObjects: true })
+  const [headerRef, headerVisible] = useReveal()
+  const [gridRef, gridVisible] = useReveal()
 
   return (
     <section
@@ -10,7 +13,10 @@ export default function Courses() {
       className="relative bg-white px-4 py-20 sm:px-6 dark:bg-space-950"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+        <div
+          ref={headerRef}
+          className={`reveal mx-auto max-w-2xl text-center ${headerVisible ? 'is-visible' : ''}`}
+        >
           <span className="text-sm font-semibold uppercase tracking-widest text-emerald-glow-600 dark:text-emerald-glow-400">
             {t('courses.eyebrow')}
           </span>
@@ -22,11 +28,14 @@ export default function Courses() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          ref={gridRef}
+          className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {items.map((item, i) => (
             <div
               key={i}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-glow-400/50 hover:shadow-[0_8px_30px_rgba(16,185,129,0.15)] dark:border-white/10 dark:bg-space-800 dark:hover:shadow-[0_8px_30px_rgba(16,185,129,0.12)]"
+              className={`reveal reveal-${Math.min(i, 4)} group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-emerald-glow-400/50 hover:shadow-[0_12px_36px_rgba(16,185,129,0.18)] dark:border-white/10 dark:bg-space-800 dark:hover:shadow-[0_12px_36px_rgba(16,185,129,0.14)] ${gridVisible ? 'is-visible' : ''}`}
             >
               <div
                 aria-hidden="true"

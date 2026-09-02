@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useReveal } from '../hooks/useReveal'
 
 function VideoTestimonial({ src }) {
   const videoRef = useRef(null)
@@ -50,6 +51,7 @@ function VideoTestimonial({ src }) {
 
 export default function Testimonials() {
   const { t } = useTranslation()
+  const [ref, visible] = useReveal()
 
   return (
     <section
@@ -69,7 +71,10 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8 dark:border-white/10 dark:bg-space-800">
+        <div
+          ref={ref}
+          className={`reveal mt-12 grid grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8 dark:border-white/10 dark:bg-space-800 ${visible ? 'is-visible' : ''}`}
+        >
           <VideoTestimonial src="/media/testimonials/william-experience.mp4" />
 
           <div className="text-left">

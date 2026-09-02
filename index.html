@@ -3,15 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta
       name="description"
       content="Ruiseñol — испанский язык для русскоговорящих. Персональные занятия с преподавателями-носителями."
     />
     <title>Ruiseñol — испанский язык для русскоговорящих</title>
 
+    <!-- Colors the browser chrome (Safari/Chrome tab bar, iOS status bar) to
+         match the page. Value is kept in sync at runtime by ThemeContext and
+         set correctly on first paint by the inline script below. -->
+    <meta name="theme-color" content="#05070a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+
     <script>
-      // Avoid a flash of the wrong theme before React hydrates.
+      // Avoid a flash of the wrong theme before React hydrates, and set the
+      // browser-chrome color (Safari tab bar / iOS status bar) to match.
       (function () {
         var stored = localStorage.getItem('ruisenol-theme');
         var isDark =
@@ -19,6 +30,8 @@
           (stored !== 'light' &&
             !window.matchMedia('(prefers-color-scheme: light)').matches);
         if (isDark) document.documentElement.classList.add('dark');
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', isDark ? '#05070a' : '#f7f8fa');
       })();
     </script>
 

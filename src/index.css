@@ -64,10 +64,42 @@
       background-position: 100% 50%;
     }
   }
+  @keyframes reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 body {
@@ -78,6 +110,8 @@ body {
   transition:
     background-color 0.4s ease,
     color 0.4s ease;
+  /* Respect notches / home indicator on iOS Safari. */
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .dark body {
@@ -130,4 +164,51 @@ body {
   background-image:
     linear-gradient(to right, rgba(110, 231, 184, 0.07) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(110, 231, 184, 0.07) 1px, transparent 1px);
+}
+
+/* Scroll-reveal: elements start hidden/offset, then animate in smoothly
+   once `.is-visible` is toggled by the useReveal() intersection observer. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.reveal-1.is-visible {
+  transition-delay: 0.08s;
+}
+.reveal-2.is-visible {
+  transition-delay: 0.16s;
+}
+.reveal-3.is-visible {
+  transition-delay: 0.24s;
+}
+.reveal-4.is-visible {
+  transition-delay: 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Mobile Safari / Chrome browser-chrome color adapts via <meta name="theme-color">,
+   set dynamically in ThemeContext so the tab bar matches the page background. */
+
+/* Prevent iOS Safari from applying a blue tap-highlight/callout on interactive
+   elements, keeping the futuristic feel consistent on touch devices. */
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
