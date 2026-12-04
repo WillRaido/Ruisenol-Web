@@ -1,28 +1,6 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Raw/original media dropped by the user for processing (not the
-# optimized, web-ready copies which live in public/media/).
+node_modules/
+dist/
+.env*
 /Media/
+/Ruisenol_GitHub_Pages.zip
+.DS_Store

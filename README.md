@@ -1,116 +1,63 @@
-# Ruiseñol — sitio web
+# Ruiseñol
 
-Landing page de **Ruiseñol**, escuela de español para hablantes de ruso, fundada
-por Miguel. Construido con **React + Vite + TailwindCSS 4**, con detección
-automática de idioma (ruso / español / inglés) e i18n vía `react-i18next`.
+Web de español para rusohablantes, importada del código fuente de
+`Ruisenol_GitHub_Pages.zip` en diciembre de 2026.
 
-🔗 Sitio en producción: https://ruiseñol.com
+Sitio: https://ruiseñol.com
 
-## Stack
+## Desarrollo
 
-- [Vite](https://vite.dev/) + [React 19](https://react.dev/)
-- [Tailwind CSS 4](https://tailwindcss.com/) (vía `@tailwindcss/vite`)
-- [react-i18next](https://react.i18next.com/) + detección de idioma del navegador
-- Despliegue automático a **GitHub Pages** con GitHub Actions
-
-## Desarrollo local
+Requiere Node.js 22.13 o posterior.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Abre http://localhost:5173
-
-## Build de producción
-
 ```bash
-npm run build   # genera la carpeta dist/
-npm run preview # sirve el build localmente para probarlo
+npm run build
+npm run preview
 ```
+
+Vite genera la web estática en `dist/`. El proyecto utiliza React,
+TypeScript, Tailwind CSS y Lucide. Los idiomas disponibles son español
+y ruso, con selector y preferencia guardada en el navegador.
 
 ## Estructura
 
-```
-src/
-  components/   # Header, Hero, Courses, Team, Testimonials, Contact, Footer, Logo
-  i18n/
-    locales/    # ru.json, es.json, en.json
-    index.js    # configuración de i18next + detección de idioma
-  App.jsx
-  main.jsx
-public/
-  favicon.svg
-  CNAME         # dominio personalizado para GitHub Pages
-```
+- `main.tsx`: entrada de React.
+- `src/ruisenol.tsx`: página, navegación y formularios.
+- `src/brand-data.ts`: cursos, galería y contacto.
+- `src/learning.tsx` y `src/learning-data.ts`: materiales y tarifas.
+- `src/globals.css` y `src/learning.css`: estilos.
+- `public/media/`: fotografías.
+- `public/materiales/`: muestras y PDF descargables.
 
-## Idiomas
+El formulario prepara un mensaje para copiarlo o abrirlo en el correo;
+no envía correos automáticamente ni almacena datos en un servidor.
 
-El idioma se detecta automáticamente según el navegador del visitante
-(ruso por defecto si no se detecta otro soportado). El usuario puede
-cambiarlo manualmente con el selector RU / ES / EN en el header; la
-preferencia se guarda en `localStorage`.
+## GitHub Pages y dominio
 
-Para editar textos, modifica los archivos en `src/i18n/locales/*.json`
-(no hace falta tocar los componentes).
+Cada push a `Master` ejecuta
+[el workflow de publicación](.github/workflows/deploy-pages.yml):
+instala las dependencias con `npm ci`, compila y publica **solo `dist/`**.
+También se puede iniciar manualmente desde GitHub Actions.
 
-## Despliegue (GitHub Pages + dominio personalizado)
+En **Settings → Pages**, la fuente debe seguir siendo **GitHub Actions**,
+el dominio personalizado `xn--ruiseol-8za.com` (`ruiseñol.com`) y HTTPS
+debe permanecer activado. Se conservan [CNAME](CNAME) y
+[public/CNAME](public/CNAME); Vite copia este último a `dist/CNAME`.
+La configuración del dominio en GitHub Pages se conserva por separado.
 
-El despliegue es automático: cada `push` a la rama `Master` dispara el
-workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml),
-que compila el proyecto y publica `dist/` en GitHub Pages.
+No es necesario cambiar los DNS existentes en Hostinger:
 
-### Configuración inicial en GitHub (una sola vez)
+| Tipo | Nombre | Valor |
+| --- | --- | --- |
+| A | @ | 185.199.108.153 |
+| A | @ | 185.199.109.153 |
+| A | @ | 185.199.110.153 |
+| A | @ | 185.199.111.153 |
+| CNAME | www | willraido.github.io |
 
-1. En el repo: **Settings → Pages → Build and deployment → Source** →
-   selecciona **"GitHub Actions"**.
-2. En **Settings → Pages → Custom domain**, escribe `ruiseñol.com`
-   (GitHub lo mostrará/guardará en su forma punycode `xn--ruiseol-8za.com`,
-   es lo mismo dominio, solo la forma ASCII que usa DNS).
-3. Marca **"Enforce HTTPS"** una vez el certificado esté listo (puede
-   tardar unos minutos/horas tras configurar el DNS).
-
-El archivo [`public/CNAME`](public/CNAME) ya contiene el dominio, así que
-GitHub Pages lo recordará automáticamente incluso si se borra la
-configuración manual.
-
-### Configuración DNS en Hostinger
-
-En el panel de DNS de Hostinger para `ruiseñol.com`, agrega estos registros
-(usa la zona DNS del dominio, sección "Registros DNS" / "DNS Zone Editor"):
-
-**Para el dominio raíz (`ruiseñol.com`) — 4 registros A:**
-
-| Tipo | Nombre | Valor              |
-| ---- | ------ | ------------------ |
-| A    | @      | 185.199.108.153     |
-| A    | @      | 185.199.109.153     |
-| A    | @      | 185.199.110.153     |
-| A    | @      | 185.199.111.153     |
-
-**Para el subdominio `www` (opcional, recomendado):**
-
-| Tipo  | Nombre | Valor                        |
-| ----- | ------ | ---------------------------- |
-| CNAME | www    | `willraido.github.io`        |
-
-> Reemplaza `willraido` por tu usuario de GitHub si es distinto.
-
-Elimina cualquier registro A o CNAME previo que apunte a la página de
-"aparcamiento" (parking) de Hostinger para el dominio raíz y `www`.
-
-La propagación DNS puede tardar de unos minutos hasta 24-48 horas.
-Puedes verificar el estado en **Settings → Pages** del repo: GitHub
-mostrará un check verde cuando el DNS y el certificado HTTPS estén listos.
-
-## Próximos pasos (roadmap)
-
-Este landing es la base para escalar Ruiseñol hacia:
-
-- 📚 Plataforma de cursos con contenido y seguimiento de progreso
-- 🤖 Chatbot con IA para práctica conversacional
-- 🎥 Biblioteca de materiales (audios, videos, ejercicios)
-- 👩‍🏫 Perfiles de nuevos profesores a medida que se unan al equipo
-
-La estructura en componentes + i18n ya está pensada para crecer sin
-reescribir el sitio desde cero.
+El ZIP original y la carpeta local `Media/` no se publican ni se versionan.
+La versión anterior sigue disponible en el historial de Git.

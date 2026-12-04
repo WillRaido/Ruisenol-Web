@@ -1,17 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#34d399" />
-      <stop offset="55%" stop-color="#10b981" />
-      <stop offset="100%" stop-color="#f0ac2f" />
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="62" height="62" rx="18" fill="url(#g)" />
-  <path d="M15 40 L24 34 L24 40 L16 45Z" fill="#05070a" fill-opacity="0.9" />
-  <ellipse cx="33" cy="36" rx="14" ry="10" fill="#05070a" fill-opacity="0.9" />
-  <path d="M26 32c4-4 11-4 14 1-4 1-9 1-14 3z" fill="#0a0e14" fill-opacity="0.5" />
-  <circle cx="45" cy="28" r="7.5" fill="#05070a" fill-opacity="0.9" />
-  <path d="M52 27 L58 29 L52 31Z" fill="#f7c968" />
-  <circle cx="47" cy="26" r="1.4" fill="#34d399" />
-  <path d="M30 45 L28 49 M35 45 L34 49" stroke="#05070a" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#244a3e"/><text x="32" y="46" font-family="Georgia,serif" font-size="46" text-anchor="middle" fill="#f6f2e8">R</text></svg>
